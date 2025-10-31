@@ -1,0 +1,14 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: spring-boot-demo
+  labels:
+    app: spring-boot-demo
+spec:
+  to:
+    kind: Service
+    name: spring-boot-demo
+  port:
+    targetPort: 8080
+  tls:
+    termination: edge
